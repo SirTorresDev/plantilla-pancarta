@@ -1,344 +1,352 @@
-/* ===========================================
-   ESTILOS MODERNOS Y RESPONSIVE
-   =========================================== */
+/* =========================================================
+   PANCARTA STUDIO — ESTILOS RESPONSIVE (iPhone / Android / PC)
+   + MOTOR DE IMPRESIÓN EXACTO EN MILÍMETROS
+   ========================================================= */
 
-/* Estilos para impresión */
-@media print {
-    html {
-        margin: 0 !important;
-        padding: 0 !important;
-    }
-    
-    .no-print { display: none !important; }
-    
-    body { 
-        background-color: white !important; 
-        margin: 0 !important; 
-        padding: 0 !important;
-    }
-    
-    /* Dimensiones portrait (vertical) */
-    body.print-portrait {
-        width: 210mm !important;
-        height: 297mm !important;
-    }
-    
-    /* Dimensiones landscape (horizontal) */
-    body.print-landscape {
-        width: 297mm !important;
-        height: 210mm !important;
-    }
-    
-    @page {
-        size: A4;
-        margin: 0mm;
-        padding: 0mm;
-    }
-    
-    .print-container { 
-        display: block !important;
-        max-width: none !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        flex-wrap: nowrap !important;
-        gap: 0 !important;
-        height: auto !important;
-    }
-    
-    .print-container.portrait-container {
-        width: 210mm !important;
-    }
-    
-    .print-container.landscape-container {
-        width: 297mm !important;
-    }
-    
-    .page-wrapper { 
-        display: block !important;
-        gap: 0 !important;
-        padding: 0 !important;
-        page-break-after: always !important;
-        page-break-inside: avoid !important;
-        break-after: page !important;
-        break-inside: avoid !important;
-        margin: 0 !important;
-        overflow: hidden !important;
-    }
-    
-    .page-wrapper.portrait { 
-        width: 210mm !important;
-        height: 297mm !important;
-    }
-    
-    .page-wrapper.landscape { 
-        width: 297mm !important;
-        height: 210mm !important;
-    }
-    
-    .page-break { 
-        break-inside: avoid !important; 
-        page-break-inside: avoid !important;
-    }
-    
-    * { 
-        -webkit-print-color-adjust: exact !important; 
-        print-color-adjust: exact !important;
-    }
+:root {
+    --page-w-mm: 210mm;
+    --page-h-mm: 297mm;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
 }
 
-/* Previsualizacion A4 - Proporciones correctas */
-.a4-preview {
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
-    box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
-    margin: 8px auto;
-    transition: box-shadow 0.3s ease;
-    width: 100%;
-    max-width: none;
+* {
+    -webkit-tap-highlight-color: transparent;
 }
 
-/* Orientación vertical (portrait) */
-.a4-preview.portrait {
-    aspect-ratio: 210 / 297;
-}
-
-/* Orientación horizontal (landscape) */
-.a4-preview.landscape {
-    aspect-ratio: 297 / 210;
-}
-
-.a4-preview:hover {
-    box-shadow: 0 20px 35px -5px rgba(0,0,0,0.15), 0 10px 15px -6px rgba(0,0,0,0.1);
-}
-
-.cut-border { 
-    border: 2px dashed #d1d5db; 
-}
-
-/* Contenedor de previsualización */
-.print-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 1rem 0.5rem;
-}
-
-/* ===========================================
-   ESTILOS DE CONTROLES MODERNOS
-   =========================================== */
-
-.control-card {
+html, body {
+    margin: 0;
     padding: 0;
+    overscroll-behavior-y: none;
 }
 
-.control-label {
+button, a, select, input[type="range"], input[type="checkbox"] {
+    touch-action: manipulation;
+}
+
+/* Evitar auto-zoom en iPhone Safari al enfocar inputs */
+@media (max-width: 1023px) {
+    input[type="text"],
+    input[type="number"],
+    input[type="search"],
+    textarea,
+    select {
+        font-size: 16px !important;
+    }
+}
+
+/* Safe areas para iPhone con notch / Dynamic Island */
+.safe-top {
+    padding-top: var(--safe-top);
+}
+
+.safe-bottom {
+    padding-bottom: calc(var(--safe-bottom) + 0.35rem);
+}
+
+/* Fondo mesa de dibujo en el visor de páginas */
+.preview-stage-bg {
+    background-color: #eef2f6;
+    background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+    background-size: 18px 18px;
+}
+
+.dark .preview-stage-bg {
+    background-color: #0b1120;
+    background-image: radial-gradient(#1e293b 1px, transparent 1px);
+}
+
+/* Tarjeta contenedora de cada hoja en pantalla */
+.page-card {
+    position: relative;
+    width: 100%;
+    max-width: var(--preview-max-w, 720px);
+    margin: 0 auto;
+    transition: transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+.preview-grid-mode {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.25rem;
+    align-items: start;
+}
+
+@media (max-width: 640px) {
+    .preview-grid-mode {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
+}
+
+.preview-grid-mode .page-card {
+    max-width: none !important;
+}
+
+/* Hoja imprimible (aspect-ratio exacto en pantalla) */
+.print-sheet {
+    position: relative;
+    width: 100%;
+    background: #ffffff;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.18), 0 4px 10px -4px rgba(15, 23, 42, 0.08);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.dark .print-sheet {
+    box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.65);
+    border-color: rgba(148, 163, 184, 0.25);
+}
+
+.print-sheet svg.page-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Barra superior discreta de cada hoja (solo pantalla) */
+.page-card-toolbar {
     display: flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: #374151;
-    margin-bottom: 8px;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    padding: 0 2px;
 }
 
-.control-select {
-    width: 100%;
-    padding: 10px 12px;
-    border: 2px solid #e5e7eb;
-    border-radius: 0.5rem;
-    font-size: 0.875rem;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    background-color: white;
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-}
-
-.control-select:hover {
-    border-color: #d1d5db;
-}
-
-.control-select:focus {
+/* Sliders táctiles modernos */
+input[type="range"].studio-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 999px;
+    background: #cbd5e1;
     outline: none;
-    border-color: #3b82f6;
-    ring: 2px;
-    ring-color: rgba(59, 130, 246, 0.5);
+    cursor: pointer;
 }
 
-/* Sliders modernos */
-.slider-modern {
-    -webkit-appearance: none;
-    appearance: none;
+.dark input[type="range"].studio-slider {
+    background: #334155;
 }
 
-.slider-modern::-webkit-slider-thumb {
+input[type="range"].studio-slider::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #2563eb;
+    border: 3px solid #ffffff;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.45);
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb:active {
+    transform: scale(1.16);
+}
+
+input[type="range"].studio-slider::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #2563eb;
+    border: 3px solid #ffffff;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.45);
+    cursor: pointer;
+}
+
+/* Switch moderno */
+.toggle-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-track {
+    position: absolute;
+    inset: 0;
+    background: #cbd5e1;
+    border-radius: 999px;
+    transition: background 0.2s ease;
+    cursor: pointer;
+}
+
+.dark .toggle-track {
+    background: #334155;
+}
+
+.toggle-track::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background: white;
-    cursor: pointer;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-    border: 3px solid #3b82f6;
-    transition: all 0.2s ease;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+    transition: transform 0.2s ease;
 }
 
-.slider-modern::-webkit-slider-thumb:hover {
-    transform: scale(1.1);
-    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+.toggle-switch input:checked + .toggle-track {
+    background: #2563eb;
 }
 
-.slider-modern::-moz-range-thumb {
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: white;
-    cursor: pointer;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-    border: 3px solid #3b82f6;
-    transition: all 0.2s ease;
+.toggle-switch input:checked + .toggle-track::after {
+    transform: translateX(20px);
 }
 
-.slider-modern::-moz-range-thumb:hover {
-    transform: scale(1.1);
-    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
-}
-
-/* Checkbox moderno */
-.checkbox-modern {
-    width: 20px;
-    height: 20px;
-    border-radius: 6px;
-    border: 2px solid #d1d5db;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    appearance: none;
-    -webkit-appearance: none;
-    background-color: white;
-}
-
-.checkbox-modern:checked {
-    background-color: #3b82f6;
-    border-color: #3b82f6;
-    background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
-}
-
-.checkbox-modern:hover {
-    border-color: #9ca3af;
-}
-
-.checkbox-modern:checked:hover {
-    background-color: #2563eb;
-}
-
-/* Clases de fuentes */
-/* Divertidas y Juguetonas */
-.font-chewy { font-family: 'Chewy', cursive; }
-.font-comic { font-family: 'Bangers', system-ui; letter-spacing: 2px; }
-.font-fun { font-family: 'Fredoka One', cursive; }
-.font-marker { font-family: 'Gloria Hallelujah', cursive; }
-.font-lilita { font-family: 'Lilita One', cursive; }
-.font-titan { font-family: 'Titan One', cursive; }
-.font-shrikhand { font-family: 'Shrikhand', cursive; }
-
-/* Elegantes y Manuscritas */
-.font-calligraphy { font-family: 'Great Vibes', cursive; }
-.font-royal { font-family: 'Cinzel', serif; }
-.font-retro { font-family: 'Lobster', cursive; }
-.font-elegant { font-family: 'Pacifico', cursive; }
-.font-satisfy { font-family: 'Satisfy', cursive; }
-.font-kaushan { font-family: 'Kaushan Script', cursive; }
-.font-dancing { font-family: 'Dancing Script', cursive; }
-.font-yellowtail { font-family: 'Yellowtail', cursive; }
-.font-cookie { font-family: 'Cookie', cursive; }
-.font-dafoe { font-family: 'Mr Dafoe', cursive; }
-
-/* Fuertes e Impactantes */
-.font-impact { font-family: 'Anton', sans-serif; }
-.font-poster { font-family: 'Abril Fatface', cursive; }
-.font-bebas { font-family: 'Bebas Neue', cursive; }
-.font-blackops { font-family: 'Black Ops One', cursive; }
-.font-bungee { font-family: 'Bungee', cursive; }
-.font-alfa { font-family: 'Alfa Slab One', cursive; }
-.font-passion { font-family: 'Passion One', cursive; }
-.font-sigmar { font-family: 'Sigmar One', cursive; }
-.font-ultra { font-family: 'Ultra', serif; }
-
-/* Deportivas y Dinámicas */
-.font-racing { font-family: 'Racing Sans One', cursive; }
-.font-fugaz { font-family: 'Fugaz One', cursive; }
-.font-russo { font-family: 'Russo One', sans-serif; }
-.font-staatliches { font-family: 'Staatliches', cursive; }
-
-/* Especiales y Únicas */
-.font-monoton { font-family: 'Monoton', cursive; }
-.font-permanent { font-family: 'Permanent Marker', cursive; }
-.font-covered { font-family: 'Covered By Your Grace', cursive; }
-.font-caveat { font-family: 'Caveat', cursive; }
-.font-shadows { font-family: 'Shadows Into Light', cursive; }
-
-/* Clásicas */
-.font-classic { font-family: 'Roboto Slab', serif; }
-.font-modern { font-family: 'Righteous', cursive; }
-
-/* Estilo contorno */
-.outline-text { 
-    color: transparent; 
-    -webkit-text-stroke: 2px black; 
-}
-
-/* ===========================================
-   RESPONSIVE
-   =========================================== */
-
-/* Móvil pequeño */
-@media (max-width: 640px) {
-    .print-container {
-        padding: 8px !important;
+/* Panel móvil deslizable (bottom sheet) */
+@media (max-width: 1023px) {
+    .studio-sidebar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: calc(60px + var(--safe-bottom));
+        max-height: 55vh;
+        z-index: 40;
+        transform: translateY(115%);
+        transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+        border-top-left-radius: 20px;
+        border-top-right-radius: 20px;
+        box-shadow: 0 -12px 35px rgba(15, 23, 42, 0.22);
     }
-    
-    .preview-zoom-wrapper {
-        margin: 8px auto !important;
-    }
-}
 
-/* Tablet y escritorio */
-@media (min-width: 768px) {
-    .control-select {
-        font-size: 0.875rem;
-    }
-}
-
-/* Animaciones suaves */
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-    to {
-        opacity: 1;
+    .studio-sidebar.mobile-open {
         transform: translateY(0);
     }
 }
 
-.preview-zoom-wrapper {
-    animation: fadeIn 0.3s ease-out;
+/* Scrollbar sutil en escritorio */
+@media (min-width: 1024px) {
+    .thin-scroll::-webkit-scrollbar {
+        width: 7px;
+        height: 7px;
+    }
+    .thin-scroll::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+        background: rgba(148, 163, 184, 0.45);
+        border-radius: 999px;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb:hover {
+        background: rgba(100, 116, 139, 0.65);
+    }
 }
 
-/* Scrollbar personalizado (webkit) */
-::-webkit-scrollbar {
-    width: 10px;
+/* Ocultar scrollbar horizontal en chips */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
 }
 
-::-webkit-scrollbar-track {
-    background: #f1f5f9;
+/* Toast flotante */
+.studio-toast {
+    animation: toastIn 0.22s ease-out;
+}
+@keyframes toastIn {
+    from { opacity: 0; transform: translate(-50%, 12px); }
+    to   { opacity: 1; transform: translate(-50%, 0); }
 }
 
-::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #3b82f6, #8b5cf6);
-    border-radius: 5px;
-}
+/* =========================================================
+   IMPRESIÓN EXACTA EN MILÍMETROS (iOS AirPrint / Android / PC)
+   ========================================================= */
+@media print {
+    html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        height: auto !important;
+        overflow: visible !important;
+        width: var(--page-w-mm) !important;
+    }
 
-::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(180deg, #2563eb, #7c3aed);
+    .no-print,
+    header,
+    aside,
+    nav,
+    .page-card-toolbar,
+    #mobileBottomNav,
+    #mobileBackdrop,
+    #fontModal,
+    #templatesModal,
+    #designsModal,
+    #toastContainer,
+    #exportOverlay {
+        display: none !important;
+    }
+
+    main,
+    #studioShell,
+    #previewStage,
+    #previewArea {
+        display: block !important;
+        position: static !important;
+        width: var(--page-w-mm) !important;
+        max-width: none !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        background-image: none !important;
+        gap: 0 !important;
+    }
+
+    .page-card {
+        display: block !important;
+        width: var(--page-w-mm) !important;
+        height: var(--page-h-mm) !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        overflow: hidden !important;
+    }
+
+    .page-card:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+    }
+
+    .print-sheet {
+        width: var(--page-w-mm) !important;
+        height: var(--page-h-mm) !important;
+        aspect-ratio: auto !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .print-sheet svg.page-svg {
+        width: var(--page-w-mm) !important;
+        height: var(--page-h-mm) !important;
+    }
+
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
 }

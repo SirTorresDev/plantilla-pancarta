@@ -2,173 +2,679 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Generador de Pancartas - Crea letras imprimibles</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Pancarta Studio">
+    <meta name="description" content="Crea pancartas gigantes, banderines recortables y títulos para imprimir en cualquier tamaño desde iPhone, Android u ordenador.">
+    <title>Pancarta Studio — Generador de Pancartas y Títulos Imprimibles</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial Black,sans-serif' font-weight='900' font-size='36' fill='%23fff'%3EA%3C/text%3E%3C/svg%3E">
+
+    <!-- Fuentes iniciales rápidas (el resto de las 63 fuentes se cargan bajo demanda) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Bungee&family=Chewy&family=Fredoka:wght@700&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
+
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Fredoka+One&family=Pacifico&family=Roboto+Slab:wght@700&family=Bangers&family=Lobster&family=Abril+Fatface&family=Righteous&family=Chewy&family=Great+Vibes&family=Cinzel:wght@700&family=Gloria+Hallelujah&family=Satisfy&family=Permanent+Marker&family=Monoton&family=Black+Ops+One&family=Bungee&family=Bebas+Neue&family=Alfa+Slab+One&family=Passion+One:wght@700&family=Sigmar+One&family=Titan+One&family=Staatliches&family=Lilita+One&family=Racing+Sans+One&family=Fugaz+One&family=Russo+One&family=Ultra&family=Shrikhand&family=Covered+By+Your+Grace&family=Caveat:wght@700&family=Shadows+Into+Light&family=Kaushan+Script&family=Dancing+Script:wght@700&family=Yellowtail&family=Cookie&family=Mr+Dafoe&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8' }
+                    }
+                }
+            }
+        };
+    </script>
     <link rel="stylesheet" href="styles.css">
 </head>
-<body class="bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50 min-h-screen font-sans">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans antialiased">
 
-    <!-- Panel de Control Moderno -->
-    <div class="no-print bg-white/95 backdrop-blur-sm shadow-xl sticky top-0 z-50 border-b border-gray-200">
-        <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2 sm:py-3">
-            <!-- Header -->
-            <div class="text-center mb-2 sm:mb-3">
-                <h1 class="text-xl sm:text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-1 flex items-center justify-center gap-2 flex-wrap">
-                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-                    </svg>
-                    Generador de Pancartas
-                </h1>
-                <p class="text-xs text-gray-500 hidden sm:block">Crea letras personalizadas para imprimir</p>
-            </div>
-            
-            <!-- Primera Fila: Mensaje y Tipografía -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 mb-2">
-                <!-- 1. Entrada de Texto -->
-                <div>
-                    <label class="block text-xs font-semibold text-gray-700 mb-1">📝 Mensaje:</label>
-                    <input type="text" id="inputText" value="TE ECHAREMOS DE MENOS" 
-                        class="w-full px-3 py-2 border-2 border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all uppercase font-bold text-base hover:border-gray-400"
-                        oninput="updatePreview()" placeholder="Escribe tu mensaje...">
+    <!-- ==================== HEADER SUPERIOR ==================== -->
+    <header class="no-print safe-top sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-[1600px] mx-auto px-3 sm:px-4 h-14 flex items-center justify-between gap-2">
+            <!-- Marca -->
+            <div class="flex items-center gap-2 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-violet-600 flex items-center justify-center text-white font-black text-lg shadow-sm flex-shrink-0">
+                    A
                 </div>
-
-                <!-- 2. Fuente -->
-                <div>
-                    <label class="block text-xs font-semibold text-gray-700 mb-1">🎨 Tipografía:</label>
-                    <select id="fontSelect" onchange="updatePreview()" class="w-full px-2 py-2 border-2 border-gray-300 rounded-lg shadow-sm cursor-pointer text-sm hover:border-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all bg-white">
-                        <optgroup label="🎨 Divertidas y Juguetonas">
-                            <option value="font-chewy">Gomitas (Chewy)</option>
-                            <option value="font-comic">Cómic (Bangers)</option>
-                            <option value="font-fun">Redondita (Fredoka One)</option>
-                            <option value="font-marker">Rotulador (Gloria)</option>
-                            <option value="font-lilita">Redondeada (Lilita One)</option>
-                            <option value="font-titan">Burbujas (Titan One)</option>
-                            <option value="font-shrikhand">Groovy (Shrikhand)</option>
-                        </optgroup>
-                        <optgroup label="✨ Elegantes y Manuscritas">
-                            <option value="font-calligraphy">Caligrafía (Great Vibes)</option>
-                            <option value="font-royal">Imperial (Cinzel)</option>
-                            <option value="font-retro">Retro (Lobster)</option>
-                            <option value="font-elegant">Cursiva (Pacifico)</option>
-                            <option value="font-satisfy">Refinada (Satisfy)</option>
-                            <option value="font-kaushan">Manuscrita (Kaushan)</option>
-                            <option value="font-dancing">Ballet (Dancing Script)</option>
-                            <option value="font-yellowtail">Elegante (Yellowtail)</option>
-                            <option value="font-cookie">Dulce (Cookie)</option>
-                            <option value="font-dafoe">Sofisticada (Mr Dafoe)</option>
-                        </optgroup>
-                        <optgroup label="💪 Fuertes e Impactantes">
-                            <option value="font-impact">Impacto (Anton)</option>
-                            <option value="font-poster">Póster (Abril Fatface)</option>
-                            <option value="font-bebas">Condensada (Bebas Neue)</option>
-                            <option value="font-blackops">Stencil (Black Ops One)</option>
-                            <option value="font-bungee">Moderna (Bungee)</option>
-                            <option value="font-alfa">Gruesa (Alfa Slab One)</option>
-                            <option value="font-passion">Expresiva (Passion One)</option>
-                            <option value="font-sigmar">Redondeada Fuerte (Sigmar)</option>
-                            <option value="font-ultra">Ultra Negrita (Ultra)</option>
-                        </optgroup>
-                        <optgroup label="🏁 Deportivas y Dinámicas">
-                            <option value="font-racing">Carreras (Racing Sans One)</option>
-                            <option value="font-fugaz">Veloz (Fugaz One)</option>
-                            <option value="font-russo">Deportiva (Russo One)</option>
-                            <option value="font-staatliches">Atlética (Staatliches)</option>
-                        </optgroup>
-                        <optgroup label="🎪 Especiales y Únicas">
-                            <option value="font-monoton">Neón (Monoton)</option>
-                            <option value="font-permanent">Marcador (Permanent Marker)</option>
-                            <option value="font-covered">Pintada (Covered By Your Grace)</option>
-                            <option value="font-caveat">Informal (Caveat)</option>
-                            <option value="font-shadows">Sombras (Shadows Into Light)</option>
-                        </optgroup>
-                        <optgroup label="📰 Clásicas">
-                            <option value="font-classic">Clásica (Roboto Slab)</option>
-                            <option value="font-modern">Moderna (Righteous)</option>
-                        </optgroup>
-                    </select>
+                <div class="leading-tight truncate hidden min-[440px]:block">
+                    <h1 class="text-sm sm:text-base font-extrabold tracking-tight bg-gradient-to-r from-blue-600 to-violet-600 dark:from-blue-400 dark:to-violet-400 bg-clip-text text-transparent truncate">
+                        Pancarta Studio
+                    </h1>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">
+                        Pancartas, banderines y títulos imprimibles
+                    </p>
                 </div>
             </div>
 
-            <!-- Segunda Fila: Resto de Controles -->
-            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-3 mb-2 items-start">
-                <!-- 3. Estilo -->
-                <div>
-                    <label class="block text-xs font-semibold text-gray-700 mb-1">✏️ Estilo:</label>
-                    <select id="styleSelect" onchange="updatePreview()" class="w-full px-2 py-2 border-2 border-gray-300 rounded-lg shadow-sm cursor-pointer text-sm hover:border-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all bg-white">
-                        <option value="outline">Borde</option>
-                        <option value="solid">Relleno</option>
-                    </select>
+            <!-- Acciones de barra superior -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <!-- Plantillas rápidas -->
+                <button type="button" id="btnOpenTemplates" title="Plantillas rápidas"
+                    class="h-9 px-2.5 sm:px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
+                    <span>✨</span>
+                    <span class="hidden md:inline">Plantillas</span>
+                </button>
+
+                <!-- Deshacer / Rehacer (Desktop) -->
+                <div class="hidden lg:flex items-center border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden bg-white dark:bg-slate-800">
+                    <button type="button" id="btnUndo" title="Deshacer (Ctrl+Z)" disabled
+                        class="h-9 px-2.5 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-35 transition text-sm">↩️</button>
+                    <button type="button" id="btnRedo" title="Rehacer (Ctrl+Y)" disabled
+                        class="h-9 px-2.5 border-l border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-35 transition text-sm">↪️</button>
                 </div>
 
-                <!-- 4. Color -->
-                <div>
-                    <label class="block text-xs font-semibold text-gray-700 mb-1">🎨 Color:</label>
-                    <input type="color" id="colorPicker" value="#000000" 
-                        class="h-[40px] w-full p-1 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-gray-400 transition-all shadow-sm"
-                        oninput="updatePreview()">
-                </div>
+                <!-- Mis Diseños -->
+                <button type="button" id="btnOpenDesigns" title="Guardar o abrir diseños"
+                    class="h-9 px-2.5 sm:px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
+                    <span>💾</span>
+                    <span class="hidden md:inline">Guardar</span>
+                </button>
 
-                <!-- 5. Letras por Hoja -->
-                <div>
-                    <label class="block text-xs font-semibold text-gray-700 mb-1">📄 Letras/Hoja:</label>
-                    <select id="lettersPerPage" onchange="updatePreview()" class="w-full px-2 py-2 border-2 border-gray-300 rounded-lg shadow-sm cursor-pointer text-sm hover:border-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all bg-white">
-                        <option value="1">1</option>
-                        <option value="2">2</option>
-                        <option value="3">3</option>
-                        <option value="4">4</option>
-                        <option value="6">6</option>
-                        <option value="9" selected>Todas</option>
-                    </select>
-                </div>
+                <!-- Compartir enlace (Móvil <-> PC) -->
+                <button type="button" id="btnShareLink" title="Copiar enlace para abrir en otro dispositivo"
+                    class="h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
+                    <span>🔗</span>
+                    <span class="hidden xl:inline">Enviar a PC/Móvil</span>
+                </button>
 
-                <!-- 6. Orientación -->
-                <div>
-                    <label class="block text-xs font-semibold text-gray-700 mb-1">📐 Orientación:</label>
-                    <select id="orientationSelect" onchange="updatePreview()" class="w-full px-2 py-2 border-2 border-gray-300 rounded-lg shadow-sm cursor-pointer text-sm hover:border-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all bg-white">
-                        <option value="portrait" selected>Vertical</option>
-                        <option value="landscape">Horizontal</option>
-                    </select>
-                </div>
+                <!-- Modo oscuro -->
+                <button type="button" id="btnDarkMode" title="Cambiar tema claro/oscuro"
+                    class="h-9 w-9 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center text-sm transition">
+                    <span id="darkModeIcon">🌙</span>
+                </button>
 
-                <!-- 7. Guías -->
-                <div>
-                    <label class="block text-xs font-semibold text-gray-700 mb-1">✂️ Guías:</label>
-                    <label class="inline-flex items-center gap-2 cursor-pointer select-none mt-3">
-                        <input id="guidesToggle" type="checkbox" class="checkbox-modern" checked onchange="updatePreview()" />
-                        <span class="text-xs font-semibold text-gray-700">Activar</span>
-                    </label>
-                </div>
+                <!-- Exportar PDF -->
+                <button type="button" id="btnExportPdf"
+                    class="h-9 px-3 sm:px-3.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition">
+                    <span>📄</span>
+                    <span>PDF</span>
+                </button>
 
-                <!-- 8. Tamaño -->
-                <div>
-                    <label class="block text-xs font-semibold text-gray-700 mb-1">📏 Tamaño: <span id="sizeLabel" class="text-blue-600">90%</span></label>
-                    <input type="range" id="sizeSlider" min="50" max="100" value="90" step="1"
-                        class="w-full h-2 bg-gradient-to-r from-blue-200 to-blue-500 rounded-lg appearance-none cursor-pointer slider-modern mt-3"
-                        oninput="updatePreview()">
-                </div>
-
-            </div>
-
-            <!-- Botón de impresión -->
-            <div class="flex justify-end pt-1 border-t border-gray-200">
-                <button onclick="triggerPrint()" 
-                    class="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold py-2 px-6 rounded-lg shadow-md hover:shadow-lg transition-all transform hover:scale-105 flex items-center justify-center gap-2">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-                    </svg>
-                    <span class="text-base">IMPRIMIR</span>
+                <!-- Imprimir (Desktop + rápido) -->
+                <button type="button" id="btnPrint"
+                    class="h-9 px-3 sm:px-4 rounded-lg bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-700 hover:to-violet-700 active:scale-95 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition">
+                    <span>🖨️</span>
+                    <span class="hidden sm:inline">Imprimir</span>
                 </button>
             </div>
         </div>
+    </header>
+
+    <!-- ==================== BARRA RÁPIDA MÓVIL (TEXTO + MODO) ==================== -->
+    <div class="no-print lg:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-3 py-2.5 space-y-2">
+        <!-- Selector de modo compacto -->
+        <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800" data-mode-switcher>
+            <button type="button" data-mode="letters" class="mode-btn py-1.5 rounded-lg text-xs font-bold transition">🔤 Letras</button>
+            <button type="button" data-mode="title"   class="mode-btn py-1.5 rounded-lg text-xs font-bold transition">📰 Título</button>
+            <button type="button" data-mode="banner"  class="mode-btn py-1.5 rounded-lg text-xs font-bold transition">📣 Gigante</button>
+        </div>
+        <!-- Input rápido siempre a mano en iPhone/Android -->
+        <div class="flex items-center gap-2">
+            <input type="text" id="mobileQuickText" autocomplete="off"
+                class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                placeholder="Escribe tu pancarta o título...">
+            <button type="button" id="mobileQuickFontBtn"
+                class="h-11 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold whitespace-nowrap flex items-center gap-1">
+                <span>Aa</span>
+                <span class="text-slate-400">▾</span>
+            </button>
+        </div>
     </div>
 
-    <!-- Área de Visualización -->
-    <div id="previewArea" class="print-container max-w-7xl mx-auto p-2 sm:p-4">
-        <!-- Las letras se generarán aquí con JS -->
+    <!-- ==================== ESPACIO DE TRABAJO PRINCIPAL ==================== -->
+    <div id="studioShell" class="flex-1 flex flex-col lg:flex-row max-w-[1600px] w-full mx-auto lg:h-[calc(100vh-3.5rem)]">
+
+        <!-- Backdrop móvil cuando el panel inferior está abierto -->
+        <div id="mobileBackdrop" class="no-print fixed inset-0 bg-slate-950/35 z-30 hidden lg:hidden"></div>
+
+        <!-- ==================== PANEL DE CONTROLES (SIDEBAR PC / SHEET MÓVIL) ==================== -->
+        <aside id="controlSidebar" class="no-print studio-sidebar lg:w-[390px] xl:w-[410px] lg:flex-shrink-0 bg-white dark:bg-slate-900 lg:border-r border-slate-200 dark:border-slate-800 flex flex-col lg:h-full">
+
+            <!-- Tirador móvil para cerrar sheet -->
+            <div class="lg:hidden flex items-center justify-between px-4 pt-2.5 pb-2 border-b border-slate-200 dark:border-slate-800">
+                <div class="flex items-center gap-2">
+                    <span id="mobileSheetTitle" class="text-sm font-extrabold">Editar Texto</span>
+                </div>
+                <button type="button" id="btnCloseMobileSheet"
+                    class="h-8 px-3 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300">
+                    Listo ✕
+                </button>
+            </div>
+
+            <!-- Selector de Modo (Escritorio) -->
+            <div class="hidden lg:block p-3 border-b border-slate-200 dark:border-slate-800">
+                <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800" data-mode-switcher>
+                    <button type="button" data-mode="letters" class="mode-btn py-2 rounded-lg text-xs font-bold transition">🔤 Letras</button>
+                    <button type="button" data-mode="title"   class="mode-btn py-2 rounded-lg text-xs font-bold transition">📰 Título</button>
+                    <button type="button" data-mode="banner"  class="mode-btn py-2 rounded-lg text-xs font-bold transition">📣 Gigante</button>
+                </div>
+            </div>
+
+            <!-- Pestañas de Categoría (Escritorio) -->
+            <div class="hidden lg:grid grid-cols-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900">
+                <button type="button" data-tab="text"  class="panel-tab py-2.5 text-xs font-bold border-b-2 transition">✏️ Texto</button>
+                <button type="button" data-tab="style" class="panel-tab py-2.5 text-xs font-bold border-b-2 transition">🎨 Estilo</button>
+                <button type="button" data-tab="paper" class="panel-tab py-2.5 text-xs font-bold border-b-2 transition">📄 Papel y Corte</button>
+            </div>
+
+            <!-- Contenido desplazable del panel -->
+            <div class="flex-1 overflow-y-auto thin-scroll p-3.5 sm:p-4 space-y-4">
+
+                <!-- ========== PESTAÑA 1: TEXTO Y CONTENIDO ========== -->
+                <section data-tab-panel="text" class="space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="inputText" class="text-xs font-bold text-slate-700 dark:text-slate-300">Mensaje / Texto</label>
+                            <span id="charCountLabel" class="text-[11px] text-slate-400">0 letras</span>
+                        </div>
+                        <textarea id="inputText" rows="2"
+                            class="w-full px-3 py-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition resize-y"
+                            placeholder="Escribe tu mensaje aquí... (usa Enter para varias líneas en modo Título o Gigante)"></textarea>
+                        <p id="modeHintText" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1"></p>
+                    </div>
+
+                    <!-- Subtítulo (solo modo Título) -->
+                    <div data-only-mode="title" class="hidden">
+                        <label for="inputSubtitle" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Subtítulo / Pie (opcional)</label>
+                        <input type="text" id="inputSubtitle"
+                            class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:border-blue-500 outline-none"
+                            placeholder="Ej: PROMOCIÓN 2026 · 18:00 H">
+                    </div>
+
+                    <!-- Mayúsculas / Minúsculas -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Formato de texto</label>
+                        <div class="grid grid-cols-4 gap-1.5" id="textCaseGroup">
+                            <button type="button" data-case="upper" class="case-btn py-2 rounded-lg text-xs font-bold border transition">ABC</button>
+                            <button type="button" data-case="as-is" class="case-btn py-2 rounded-lg text-xs font-bold border transition">Tal cual</button>
+                            <button type="button" data-case="title" class="case-btn py-2 rounded-lg text-xs font-bold border transition">Título</button>
+                            <button type="button" data-case="lower" class="case-btn py-2 rounded-lg text-xs font-bold border transition">abc</button>
+                        </div>
+                    </div>
+
+                    <!-- Símbolos rápidos -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Añadir símbolo rápido</label>
+                        <div class="flex flex-wrap gap-1.5" id="quickSymbols">
+                            <button type="button" data-sym="¡" class="sym-btn h-8 w-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 font-bold text-sm">¡</button>
+                            <button type="button" data-sym="!" class="sym-btn h-8 w-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 font-bold text-sm">!</button>
+                            <button type="button" data-sym="¿" class="sym-btn h-8 w-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 font-bold text-sm">¿</button>
+                            <button type="button" data-sym="?" class="sym-btn h-8 w-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 font-bold text-sm">?</button>
+                            <button type="button" data-sym="Ñ" class="sym-btn h-8 w-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 font-bold text-sm">Ñ</button>
+                            <button type="button" data-sym="★" class="sym-btn h-8 w-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 text-sm">★</button>
+                            <button type="button" data-sym="♥" class="sym-btn h-8 w-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 text-sm">♥</button>
+                            <button type="button" data-sym="✿" class="sym-btn h-8 w-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 text-sm">✿</button>
+                            <button type="button" data-sym="♫" class="sym-btn h-8 w-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 text-sm">♫</button>
+                            <button type="button" data-sym="&" class="sym-btn h-8 w-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 font-bold text-sm">&amp;</button>
+                        </div>
+                    </div>
+
+                    <!-- Opciones específicas de texto según modo -->
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-3">
+                        <div data-only-mode="letters" class="space-y-3">
+                            <div class="flex items-center justify-between gap-3">
+                                <div>
+                                    <div class="text-xs font-bold">Tamaño uniforme entre letras</div>
+                                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Mantiene la misma altura en "I" y "M"</div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="toggleUniformSize" checked>
+                                    <span class="toggle-track"></span>
+                                </label>
+                            </div>
+                            <div class="flex items-center justify-between gap-3">
+                                <div>
+                                    <div class="text-xs font-bold">Incluir espacios como banderín vacío</div>
+                                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Útil para separar palabras en guirnaldas</div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="toggleIncludeSpaces">
+                                    <span class="toggle-track"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div data-only-mode="title" class="hidden space-y-3">
+                            <div class="flex items-center justify-between gap-3">
+                                <div>
+                                    <div class="text-xs font-bold">Una palabra por hoja</div>
+                                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Cada palabra del texto sale gigante en su folio</div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="toggleWordPerPage">
+                                    <span class="toggle-track"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Modo Espejo (universal) -->
+                        <div class="flex items-center justify-between gap-3">
+                            <div>
+                                <div class="text-xs font-bold">🪞 Modo Espejo (voltear)</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400">Ideal para calcar en goma EVA, cartulina o transfer</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="toggleMirror">
+                                <span class="toggle-track"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Plantillas rápidas en miniatura -->
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Plantillas de inicio rápido</span>
+                            <button type="button" id="btnAllTemplatesLink" class="text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline">Ver todas</button>
+                        </div>
+                        <div id="inlineTemplatesStrip" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+                    </div>
+                </section>
+
+                <!-- ========== PESTAÑA 2: TIPOGRAFÍA, ESTILO Y COLORES ========== -->
+                <section data-tab-panel="style" class="hidden space-y-4">
+                    <!-- Selector Visual de Tipografía -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Tipografía (63 fuentes)</label>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" id="btnPrevFont" title="Fuente anterior"
+                                class="h-12 w-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 font-bold text-base flex-shrink-0">‹</button>
+                            <button type="button" id="btnOpenFontPicker"
+                                class="flex-1 min-w-0 h-12 px-3 rounded-xl border-2 border-blue-500/40 dark:border-blue-400/40 bg-blue-50/40 dark:bg-slate-800 hover:border-blue-500 flex items-center justify-between gap-2 text-left transition">
+                                <div class="min-w-0">
+                                    <div id="currentFontPreview" class="text-base leading-tight truncate">Fredoka</div>
+                                    <div id="currentFontMeta" class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Redondita · Fiesta</div>
+                                </div>
+                                <span class="text-xs font-bold text-blue-600 dark:text-blue-400 flex-shrink-0">Cambiar ▾</span>
+                            </button>
+                            <button type="button" id="btnNextFont" title="Siguiente fuente"
+                                class="h-12 w-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 font-bold text-base flex-shrink-0">›</button>
+                        </div>
+                    </div>
+
+                    <!-- Estilo de Letra -->
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="text-xs font-bold text-slate-700 dark:text-slate-300">Estilo visual</label>
+                            <button type="button" id="btnInkSaver"
+                                class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-200 transition">
+                                🌿 Ahorro tinta
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-4 gap-1.5" id="styleModeGroup">
+                            <button type="button" data-style="solid"    class="style-btn py-2 px-1 rounded-lg text-[11px] font-bold border transition">Sólido</button>
+                            <button type="button" data-style="outline"  class="style-btn py-2 px-1 rounded-lg text-[11px] font-bold border transition">Contorno</button>
+                            <button type="button" data-style="dual"     class="style-btn py-2 px-1 rounded-lg text-[11px] font-bold border transition">Bicolor</button>
+                            <button type="button" data-style="shadow3d" class="style-btn py-2 px-1 rounded-lg text-[11px] font-bold border transition">Sombra 3D</button>
+                            <button type="button" data-style="gradient" class="style-btn py-2 px-1 rounded-lg text-[11px] font-bold border transition">Degradado</button>
+                            <button type="button" data-style="stripes"  class="style-btn py-2 px-1 rounded-lg text-[11px] font-bold border transition">Rayas</button>
+                            <button type="button" data-style="dots"     class="style-btn py-2 px-1 rounded-lg text-[11px] font-bold border transition">Lunares</button>
+                        </div>
+                    </div>
+
+                    <!-- Paleta de Colores -->
+                    <div>
+                        <label for="paletteSelect" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Paleta de color</label>
+                        <select id="paletteSelect"
+                            class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-medium focus:border-blue-500 outline-none"></select>
+                    </div>
+
+                    <!-- Selectores de Color -->
+                    <div class="grid grid-cols-3 gap-2">
+                        <div>
+                            <label for="colorPicker" class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">Principal</label>
+                            <input type="color" id="colorPicker" class="w-full h-10 p-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 cursor-pointer">
+                        </div>
+                        <div>
+                            <label for="secondaryColorPicker" class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">Borde / 2º</label>
+                            <input type="color" id="secondaryColorPicker" class="w-full h-10 p-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 cursor-pointer">
+                        </div>
+                        <div>
+                            <label for="pageBgPicker" class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">Fondo hoja</label>
+                            <input type="color" id="pageBgPicker" class="w-full h-10 p-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 cursor-pointer">
+                        </div>
+                    </div>
+
+                    <!-- Colores rápidos -->
+                    <div id="quickColorsRow" class="flex flex-wrap gap-1.5"></div>
+
+                    <!-- Sliders de ajuste fino -->
+                    <div class="space-y-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                        <div>
+                            <div class="flex justify-between text-xs font-bold mb-1">
+                                <span>📏 Tamaño de letra</span>
+                                <span id="sizeLabel" class="text-blue-600 dark:text-blue-400">88%</span>
+                            </div>
+                            <input type="range" id="sizeSlider" min="40" max="100" step="1" class="w-full studio-slider">
+                        </div>
+
+                        <div id="strokeWidthRow">
+                            <div class="flex justify-between text-xs font-bold mb-1">
+                                <span>✒️ Grosor de borde</span>
+                                <span id="strokeLabel" class="text-blue-600 dark:text-blue-400">2.2 mm</span>
+                            </div>
+                            <input type="range" id="strokeSlider" min="0.5" max="6" step="0.1" class="w-full studio-slider">
+                        </div>
+
+                        <div data-hide-mode="letters">
+                            <div class="flex justify-between text-xs font-bold mb-1">
+                                <span>↔️ Espaciado entre letras</span>
+                                <span id="spacingLabel" class="text-blue-600 dark:text-blue-400">0%</span>
+                            </div>
+                            <input type="range" id="spacingSlider" min="-4" max="20" step="1" class="w-full studio-slider">
+                        </div>
+
+                        <div data-hide-mode="letters">
+                            <div class="flex justify-between text-xs font-bold mb-1">
+                                <span>↕️ Interlineado</span>
+                                <span id="lineHeightLabel" class="text-blue-600 dark:text-blue-400">1.15</span>
+                            </div>
+                            <input type="range" id="lineHeightSlider" min="0.85" max="1.7" step="0.05" class="w-full studio-slider">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-bold mb-1">
+                                <span>🔄 Inclinación / Rotación</span>
+                                <span id="rotationLabel" class="text-blue-600 dark:text-blue-400">0°</span>
+                            </div>
+                            <input type="range" id="rotationSlider" min="-15" max="15" step="1" class="w-full studio-slider">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========== PESTAÑA 3: PAPEL, DISPOSICIÓN Y GUÍAS ========== -->
+                <section data-tab-panel="paper" class="hidden space-y-4">
+                    <!-- Tamaño de papel y orientación -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div>
+                            <label for="paperSizeSelect" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Tamaño de papel</label>
+                            <select id="paperSizeSelect"
+                                class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-medium outline-none focus:border-blue-500"></select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Orientación</label>
+                            <div class="grid grid-cols-2 gap-1.5" id="orientationGroup">
+                                <button type="button" data-orient="portrait"  class="orient-btn py-2 rounded-xl text-xs font-bold border transition">▯ Vertical</button>
+                                <button type="button" data-orient="landscape" class="orient-btn py-2 rounded-xl text-xs font-bold border transition">▭ Horiz.</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Medidas personalizadas en cm -->
+                    <div id="customSizeRow" class="hidden grid grid-cols-2 gap-2.5 p-3 rounded-xl bg-blue-50/60 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900">
+                        <div>
+                            <label for="customWidthInput" class="block text-[11px] font-bold mb-1">Ancho (cm)</label>
+                            <input type="number" id="customWidthInput" min="5" max="200" step="0.5"
+                                class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold">
+                        </div>
+                        <div>
+                            <label for="customHeightInput" class="block text-[11px] font-bold mb-1">Alto (cm)</label>
+                            <input type="number" id="customHeightInput" min="5" max="200" step="0.5"
+                                class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold">
+                        </div>
+                    </div>
+
+                    <!-- Márgenes de impresora -->
+                    <div>
+                        <div class="flex justify-between text-xs font-bold mb-1">
+                            <span>📐 Margen de hoja</span>
+                            <span id="marginLabel" class="text-blue-600 dark:text-blue-400">6 mm</span>
+                        </div>
+                        <input type="range" id="marginSlider" min="0" max="25" step="1" class="w-full studio-slider">
+                    </div>
+
+                    <!-- CONTROLES ESPECÍFICOS: MODO LETRAS / BANDERINES -->
+                    <div data-only-mode="letters" class="space-y-3.5 pt-2 border-t border-slate-200 dark:border-slate-800">
+                        <div>
+                            <label for="lettersPerPage" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Letras por hoja</label>
+                            <select id="lettersPerPage"
+                                class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-medium outline-none focus:border-blue-500">
+                                <option value="1">1 letra gigante por hoja</option>
+                                <option value="2">2 letras por hoja</option>
+                                <option value="3">3 letras por hoja</option>
+                                <option value="4">4 letras por hoja</option>
+                                <option value="6">6 letras por hoja</option>
+                                <option value="8">8 letras por hoja</option>
+                                <option value="9">9 letras por hoja</option>
+                                <option value="12">12 letras por hoja</option>
+                                <option value="all">Todas en 1 sola hoja</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Forma de banderín / recorte</label>
+                            <div id="shapeGroup" class="grid grid-cols-4 gap-1.5"></div>
+                        </div>
+
+                        <div id="buntingExtraRow" class="hidden grid grid-cols-2 gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 items-center">
+                            <div>
+                                <label for="shapeFillPicker" class="block text-[11px] font-bold mb-1">Fondo banderín</label>
+                                <input type="color" id="shapeFillPicker" class="w-full h-9 p-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 cursor-pointer">
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-bold">Agujeros cuerda</span>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="togglePunchHoles">
+                                    <span class="toggle-track"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CONTROLES ESPECÍFICOS: MODO TÍTULO / CARTEL -->
+                    <div data-only-mode="title" class="hidden space-y-3.5 pt-2 border-t border-slate-200 dark:border-slate-800">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Alineación</label>
+                            <div class="grid grid-cols-3 gap-1.5" id="alignGroup">
+                                <button type="button" data-align="left"   class="align-btn py-2 rounded-lg text-xs font-bold border transition">⬅ Izquierda</button>
+                                <button type="button" data-align="center" class="align-btn py-2 rounded-lg text-xs font-bold border transition">⬌ Centro</button>
+                                <button type="button" data-align="right"  class="align-btn py-2 rounded-lg text-xs font-bold border transition">➡ Derecha</button>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="titleFrameSelect" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Marco decorativo</label>
+                            <select id="titleFrameSelect"
+                                class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-medium outline-none focus:border-blue-500"></select>
+                        </div>
+                    </div>
+
+                    <!-- CONTROLES ESPECÍFICOS: MODO PANCARTA GIGANTE (MOSAICO) -->
+                    <div data-only-mode="banner" class="hidden space-y-3.5 pt-2 border-t border-slate-200 dark:border-slate-800">
+                        <div class="p-3 rounded-xl bg-violet-50/70 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-900 space-y-3">
+                            <div class="text-xs font-extrabold text-violet-800 dark:text-violet-300">🧩 Tamaño del mosaico (hojas a unir)</div>
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1">
+                                    <span>Hojas de ancho (columnas)</span>
+                                    <span id="bannerColsLabel" class="text-violet-600 dark:text-violet-400">4 hojas</span>
+                                </div>
+                                <input type="range" id="bannerColsSlider" min="2" max="10" step="1" class="w-full studio-slider">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1">
+                                    <span>Hojas de alto (filas)</span>
+                                    <span id="bannerRowsLabel" class="text-violet-600 dark:text-violet-400">1 hoja</span>
+                                </div>
+                                <input type="range" id="bannerRowsSlider" min="1" max="3" step="1" class="w-full studio-slider">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1">
+                                    <span>Solapa de pegado</span>
+                                    <span id="overlapLabel" class="text-violet-600 dark:text-violet-400">10 mm</span>
+                                </div>
+                                <input type="range" id="overlapSlider" min="0" max="15" step="1" class="w-full studio-slider">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="bannerFrameSelect" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Marco global de pancarta</label>
+                            <select id="bannerFrameSelect"
+                                class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-medium outline-none focus:border-blue-500"></select>
+                        </div>
+                    </div>
+
+                    <!-- Guías de corte, marcas y numeración -->
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold">✂️ Guías de corte / solapas</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="toggleGuides" checked>
+                                <span class="toggle-track"></span>
+                            </label>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold">⌖ Marcas de esquina (imprenta)</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="toggleCropMarks">
+                                <span class="toggle-track"></span>
+                            </label>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold">🔢 Numeración discreta de hoja</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="togglePageNumbers" checked>
+                                <span class="toggle-track"></span>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </aside>
+
+        <!-- ==================== VISOR EN DIRECTO DE HOJAS ==================== -->
+        <main id="previewStage" class="flex-1 flex flex-col min-w-0 preview-stage-bg lg:h-full overflow-hidden">
+            <!-- Barra de estado y zoom del visor -->
+            <div class="no-print px-3 sm:px-5 py-2 bg-white/85 dark:bg-slate-900/85 backdrop-blur border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 flex-nowrap">
+                <div class="flex items-center gap-2 min-w-0 flex-1">
+                    <span id="pageSummaryBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 whitespace-nowrap flex-shrink-0">
+                        0 hojas
+                    </span>
+                    <span id="dimensionsBadge" class="text-xs text-slate-600 dark:text-slate-400 truncate min-w-0"></span>
+                </div>
+
+                <div class="flex items-center gap-1.5 flex-shrink-0">
+                    <!-- Vista Lista vs Cuadrícula -->
+                    <div class="flex items-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 overflow-hidden">
+                        <button type="button" id="btnViewList" title="Vista vertical" class="px-2 py-1 text-xs font-bold transition">▯</button>
+                        <button type="button" id="btnViewGrid" title="Vista cuadrícula" class="px-2 py-1 text-xs font-bold border-l border-slate-200 dark:border-slate-700 transition">⊞</button>
+                    </div>
+                    <!-- Zoom -->
+                    <select id="zoomSelect" title="Zoom de vista previa"
+                        class="hidden sm:block px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold outline-none">
+                        <option value="fit">Ajustar</option>
+                        <option value="520">Pequeño</option>
+                        <option value="720" selected>Normal</option>
+                        <option value="960">Grande</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Contenedor de hojas imprimibles -->
+            <div class="flex-1 overflow-y-auto thin-scroll p-3 sm:p-6 pb-24 lg:pb-10">
+                <div id="previewArea" class="space-y-6 max-w-5xl mx-auto"></div>
+            </div>
+        </main>
     </div>
 
-    <script src="script.js"></script>
+    <!-- ==================== BARRA INFERIOR MÓVIL (iPhone / Android) ==================== -->
+    <nav id="mobileBottomNav" class="no-print lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 safe-bottom">
+        <div class="grid grid-cols-5 h-[56px]">
+            <button type="button" data-mobile-tab="text" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-slate-600 dark:text-slate-300">
+                <span class="text-base leading-none">✏️</span>
+                <span>Texto</span>
+            </button>
+            <button type="button" id="mobileNavFont" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-slate-600 dark:text-slate-300">
+                <span class="text-base leading-none">🔤</span>
+                <span>Fuentes</span>
+            </button>
+            <button type="button" data-mobile-tab="style" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-slate-600 dark:text-slate-300">
+                <span class="text-base leading-none">🎨</span>
+                <span>Estilo</span>
+            </button>
+            <button type="button" data-mobile-tab="paper" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-slate-600 dark:text-slate-300">
+                <span class="text-base leading-none">📄</span>
+                <span>Papel</span>
+            </button>
+            <button type="button" id="mobileNavSharePdf" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-blue-600 dark:text-blue-400">
+                <span class="text-base leading-none">📤</span>
+                <span>Enviar PDF</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== MODAL: SELECTOR VISUAL DE FUENTES ==================== -->
+    <div id="fontModal" class="no-print fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/55 backdrop-blur-xs p-0 sm:p-4">
+        <div class="bg-white dark:bg-slate-900 w-full sm:max-w-3xl max-h-[88vh] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-slate-200 dark:border-slate-800">
+            <div class="p-3.5 sm:p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-base font-extrabold">Selector de Tipografías (63 fuentes)</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Vista previa en directo con tu texto</p>
+                </div>
+                <button type="button" id="btnCloseFontModal" class="h-9 w-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold">✕</button>
+            </div>
+            <div class="p-3 border-b border-slate-200 dark:border-slate-800 space-y-2.5 bg-slate-50/70 dark:bg-slate-900">
+                <input type="search" id="fontSearchInput" placeholder="Buscar fuente (ej. Anton, caligrafía, cómic, pixel...)"
+                    class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm outline-none focus:border-blue-500">
+                <div id="fontCategoryChips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+            </div>
+            <div id="fontListGrid" class="flex-1 overflow-y-auto thin-scroll p-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: PLANTILLAS RÁPIDAS ==================== -->
+    <div id="templatesModal" class="no-print fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/55 p-0 sm:p-4">
+        <div class="bg-white dark:bg-slate-900 w-full sm:max-w-2xl max-h-[85vh] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-slate-200 dark:border-slate-800">
+            <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div>
+                    <h2 class="text-base font-extrabold">✨ Plantillas Listas para Imprimir</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Elige una base y personalízala al instante</p>
+                </div>
+                <button type="button" id="btnCloseTemplatesModal" class="h-9 w-9 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold">✕</button>
+            </div>
+            <div id="templatesModalGrid" class="flex-1 overflow-y-auto thin-scroll p-4 grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: MIS DISEÑOS GUARDADOS ==================== -->
+    <div id="designsModal" class="no-print fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/55 p-0 sm:p-4">
+        <div class="bg-white dark:bg-slate-900 w-full sm:max-w-lg max-h-[82vh] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-slate-200 dark:border-slate-800">
+            <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div>
+                    <h2 class="text-base font-extrabold">💾 Mis Diseños Guardados</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Guardados en este dispositivo</p>
+                </div>
+                <button type="button" id="btnCloseDesignsModal" class="h-9 w-9 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold">✕</button>
+            </div>
+            <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex gap-2">
+                <input type="text" id="saveDesignName" placeholder="Nombre del diseño (ej. Cumple Lucía)"
+                    class="flex-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:border-blue-500">
+                <button type="button" id="btnSaveCurrentDesign"
+                    class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">Guardar</button>
+            </div>
+            <div id="savedDesignsList" class="flex-1 overflow-y-auto thin-scroll p-4 space-y-2.5"></div>
+        </div>
+    </div>
+
+    <!-- ==================== OVERLAY DE PROGRESO PDF ==================== -->
+    <div id="exportOverlay" class="no-print fixed inset-0 z-[60] hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 max-w-xs w-full text-center shadow-2xl border border-slate-200 dark:border-slate-800 space-y-3">
+            <div class="w-10 h-10 mx-auto rounded-full border-4 border-blue-200 border-t-blue-600 animate-spin"></div>
+            <div id="exportOverlayTitle" class="text-sm font-extrabold">Generando PDF...</div>
+            <div id="exportOverlaySub" class="text-xs text-slate-500 dark:text-slate-400">Preparando páginas en alta resolución</div>
+        </div>
+    </div>
+
+    <!-- Contenedor de notificaciones Toast -->
+    <div id="toastContainer" class="no-print fixed bottom-20 lg:bottom-6 left-1/2 z-[70] pointer-events-none"></div>
+
+    <!-- Módulos de la aplicación (sin dependencias de build, funciona incluso abriendo el HTML directo) -->
+    <script src="js/fonts.js"></script>
+    <script src="js/presets.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/exporter.js"></script>
+    <script src="js/app.js"></script>
 </body>
 </html>
