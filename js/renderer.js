@@ -17,6 +17,8 @@ window.BANNER_RENDERER = (function () {
     function ensureMeasureNode() {
         if (measureSvg && document.body.contains(measureSvg)) return;
         measureSvg = document.createElementNS(SVG_NS, 'svg');
+        measureSvg.setAttribute('id', 'measureSvg');
+        measureSvg.setAttribute('class', 'no-print');
         measureSvg.setAttribute('viewBox', '0 0 2000 2000');
         measureSvg.setAttribute('aria-hidden', 'true');
         measureSvg.style.cssText = 'position:fixed;left:-99999px;top:-99999px;width:2000px;height:2000px;visibility:hidden;pointer-events:none;';
@@ -194,7 +196,7 @@ window.BANNER_RENDERER = (function () {
     /**
      * Genera definiciones SVG (gradientes y patrones) para un estilo y color concretos
      */
-    function prepareStylePaint(defs, styleMode, mainColor, secondaryColor, strokeWidth) {
+    function prepareStylePaint(defs, styleMode, mainColor, secondaryColor, strokeWidth, hollowBg) {
         const result = {
             fill: mainColor,
             stroke: 'none',
@@ -205,9 +207,10 @@ window.BANNER_RENDERER = (function () {
 
         switch (styleMode) {
             case 'outline':
-                result.fill = 'none';
+                // Rellenar con el color de fondo + paint-order="stroke fill" oculta contornos internos de fuentes variables
+                result.fill = hollowBg || '#ffffff';
                 result.stroke = mainColor;
-                result.strokeWidth = strokeWidth;
+                result.strokeWidth = strokeWidth * 2;
                 break;
             case 'dual':
                 result.fill = mainColor;
@@ -274,11 +277,11 @@ window.BANNER_RENDERER = (function () {
     function appendStyledText(parent, defs, opts) {
         const {
             text, x, y, fontSize, fontObj, letterSpacingMm,
-            styleMode, mainColor, secondaryColor, strokeWidth,
+            styleMode, mainColor, secondaryColor, strokeWidth, hollowBg,
             cx, cy, rotation, mirror
         } = opts;
 
-        const paint = prepareStylePaint(defs, styleMode, mainColor, secondaryColor, strokeWidth);
+        const paint = prepareStylePaint(defs, styleMode, mainColor, secondaryColor, strokeWidth, hollowBg);
         const family = window.BANNER_FONTS.getCssFamily(fontObj);
         const weight = String(fontObj.weight || 400);
 
@@ -593,6 +596,7 @@ window.BANNER_RENDERER = (function () {
                     mainColor: item.color,
                     secondaryColor: state.secondaryColor,
                     strokeWidth: state.strokeWidth,
+                    hollowBg: state.shape !== 'none' ? (state.shapeFill || '#ffffff') : (state.pageBg || '#ffffff'),
                     cx: geom.safeBox.cx,
                     cy: geom.safeBox.cy,
                     rotation: state.rotation,
@@ -770,6 +774,7 @@ window.BANNER_RENDERER = (function () {
                     mainColor: line.color,
                     secondaryColor: state.secondaryColor,
                     strokeWidth: state.strokeWidth,
+                    hollowBg: state.pageBg || '#ffffff',
                     cx,
                     cy,
                     rotation: state.rotation,
@@ -919,6 +924,7 @@ window.BANNER_RENDERER = (function () {
                     mainColor: line.color,
                     secondaryColor: state.secondaryColor,
                     strokeWidth: state.strokeWidth * 1.4,
+                    hollowBg: state.pageBg || '#ffffff',
                     cx,
                     cy,
                     rotation: state.rotation,

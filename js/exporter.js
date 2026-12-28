@@ -92,7 +92,7 @@ window.BANNER_EXPORTER = (function () {
     function drawStyledTextCanvas(ctx, opts, pxPerMm) {
         const {
             text, x, y, fontSize, fontObj, letterSpacingMm,
-            styleMode, mainColor, secondaryColor, strokeWidth,
+            styleMode, mainColor, secondaryColor, strokeWidth, hollowBg,
             cx, cy, rotation, mirror
         } = opts;
 
@@ -128,9 +128,10 @@ window.BANNER_EXPORTER = (function () {
             ctx.lineWidth = Math.max(0.8, strokeWidth * 0.9);
             drawTextWithSpacing(ctx, text, x, y, letterSpacingMm, true, true, true);
         } else if (styleMode === 'outline') {
+            ctx.fillStyle = hollowBg || '#ffffff';
             ctx.strokeStyle = mainColor;
-            ctx.lineWidth = strokeWidth;
-            drawTextWithSpacing(ctx, text, x, y, letterSpacingMm, true, false, true);
+            ctx.lineWidth = strokeWidth * 2;
+            drawTextWithSpacing(ctx, text, x, y, letterSpacingMm, true, true, true);
         } else if (styleMode === 'dual') {
             ctx.fillStyle = mainColor;
             ctx.strokeStyle = sec;
@@ -356,6 +357,7 @@ window.BANNER_EXPORTER = (function () {
                         mainColor: item.color,
                         secondaryColor: state.secondaryColor,
                         strokeWidth: state.strokeWidth,
+                        hollowBg: state.shape !== 'none' ? (state.shapeFill || '#ffffff') : (state.pageBg || '#ffffff'),
                         cx: geom.safeBox.cx,
                         cy: geom.safeBox.cy,
                         rotation: state.rotation,
@@ -400,6 +402,7 @@ window.BANNER_EXPORTER = (function () {
                         mainColor: line.color,
                         secondaryColor: state.secondaryColor,
                         strokeWidth: state.strokeWidth,
+                        hollowBg: state.pageBg || '#ffffff',
                         cx, cy,
                         rotation: state.rotation,
                         mirror: state.mirror
@@ -458,6 +461,7 @@ window.BANNER_EXPORTER = (function () {
                         mainColor: line.color,
                         secondaryColor: state.secondaryColor,
                         strokeWidth: state.strokeWidth * 1.4,
+                        hollowBg: state.pageBg || '#ffffff',
                         cx, cy,
                         rotation: state.rotation,
                         mirror: state.mirror
